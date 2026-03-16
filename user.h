@@ -1,5 +1,7 @@
+#include "condvar.h"
 struct stat;
 struct rtcdate;
+struct condvar;
 
 // system calls
 int fork(void);
@@ -23,8 +25,10 @@ int getpid(void);
 char* sbrk(int);
 int sleep(int);
 int uptime(void);
+int cv_wait(struct condvar *);
+int cv_signal(struct condvar *);
 
-// ulib.c
+// ulib.c	
 int stat(const char*, struct stat*);
 char* strcpy(char*, const char*);
 void *memmove(void*, const void*, int);
@@ -37,3 +41,5 @@ void* memset(void*, int, uint);
 void* malloc(uint);
 void free(void*);
 int atoi(const char*);
+void lock(struct spinlock *);
+void unlock(struct spinlock *);

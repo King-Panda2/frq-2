@@ -3,6 +3,23 @@
 #include "fcntl.h"
 #include "user.h"
 #include "x86.h"
+#include "spinlock.h"
+void
+int_lock(struct spinlock *lk){
+	lk->locked=0;
+}
+
+void
+lock(struct spinlock *lk){
+	while(xchg(&lk->locked,1) !=1){
+		;
+	}
+}
+
+void
+unlock(struct spinlock *lk){
+	xchg(&lk->locked,0);
+}
 
 char*
 strcpy(char *s, const char *t)
