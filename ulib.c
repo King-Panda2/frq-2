@@ -4,11 +4,7 @@
 #include "user.h"
 #include "x86.h"
 #include "spinlock.h"
-void
-int_lock(struct spinlock *lk){
-	lk->locked=0;
-}
-
+void init_lock(struct spinlock *lk){lk->locked=0;}
 void
 lock(struct spinlock *lk){
 	while(xchg(&lk->locked,1) !=1){

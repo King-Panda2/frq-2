@@ -4,6 +4,8 @@
 #include "condvar.h"
 #include "fcntl.h"
 //We want Child 1 to execute first, then Child 2, and finally Parent.
+
+void init_lock(struct spinlock *lk);
 int main() {
 struct condvar cv;
 int fd = open("flag", O_RDWR | O_CREATE);

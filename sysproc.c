@@ -7,6 +7,8 @@
 #include "mmu.h"
 #include "proc.h"
 #include "condvar.h"
+
+void sleep1(void *chan, struct spinlock *lk);
 int
 sys_cv_signal(void){
 	int i;
@@ -20,10 +22,10 @@ sys_cv_signal(void){
 int
 sys_cv_wait(void){
 	int i;
-	struct condvar *cv:
+	struct condvar *cv;
 	argint(0,&i);
 	cv = (struct condvar *) i;
-	sleep1(cv, &(cv->lk);
+	sleep1(cv, &(cv->lk));
 	return 0;
 }
 int
